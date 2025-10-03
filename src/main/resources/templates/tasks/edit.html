@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+  <title>Edit Task</title>
+</head>
+<body>
+<div layout:fragment="content">
+  <h1>Edit Task</h1>
+  <form th:action="@{/tasks/edit}" th:object="${task}" method="post">
+    <input type="hidden" name="id" th:value="*{id}" />
+
+    <div class="mb-3">
+      <label for="name" class="form-label">Task Name</label>
+      <input type="text" class="form-control" id="name" name="name" th:value="*{name}" required>
+    </div>
+    <div class="mb-3">
+      <label for="deadlineDate" class="form-label">Deadline</label>
+      <input type="date" class="form-control" id="deadlineDate" name="deadlineDate" th:value="*{deadlineDate}" required>
+    </div>
+    <div class="form-check mb-3">
+      <input class="form-check-input" type="checkbox" id="isCompleted" name="isCompleted" th:checked="*{completed}">
+      <label class="form-check-label" for="isCompleted">Completed</label>
+
+    </div>
+    <button type="submit" class="btn btn-primary">Update Task</button>
+    <a th:href="@{'/tasks/details/' + *{id}}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+</body>
+</html>

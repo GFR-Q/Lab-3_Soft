@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+  <title>Student List</title>
+</head>
+<body>
+<div layout:fragment="content">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Students List</h1>
+    <a th:href="@{/students/add}" class="btn btn-success">Add Student</a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <table class="table table-hover align-middle">
+        <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Surname</th>
+          <th>Points</th>
+          <th>Mark</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="student : ${students}" th:classappend="${student.mark == 'F'} ? 'table-danger' : ''">
+          <td th:text="${student.id}"></td>
+          <td th:text="${student.name}"></td>
+          <td th:text="${student.surname}"></td>
+          <td th:text="${student.exam}"></td>
+          <td>
+                        <span class="badge"
+                              th:classappend="${student.mark == 'A' || student.mark == 'B'} ? 'bg-success' :
+                                             (${student.mark == 'C' || student.mark == 'D'} ? 'bg-warning' : 'bg-danger')"
+                              th:text="${student.mark}"></span>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

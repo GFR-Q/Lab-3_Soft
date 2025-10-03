@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+  <title>Task Manager</title>
+</head>
+<body>
+<div layout:fragment="content">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Task manager</h1>
+    <a th:href="@{/tasks/add}" class="btn btn-success">Add task</a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <table class="table table-hover align-middle">
+        <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Task name</th>
+          <th>Deadline</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="task : ${tasks}">
+          <td th:text="${task.id}"></td>
+          <td th:text="${task.name}"></td>
+          <td th:text="${task.deadlineDate}"></td>
+          <td>
+            <span th:if="${task.isCompleted}" class="badge bg-success">Completed</span>
+            <span th:unless="${task.isCompleted}" class="badge bg-warning text-dark">In process</span>
+          </td>
+          <td>
+            <a th:href="@{'/tasks/details/' + ${task.id}}" class="btn btn-info btn-sm">Details</a>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

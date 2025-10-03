@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Add Student</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>Add New Student</h1>
+    <form th:action="@{/students/add}" method="post">
+        <div class="mb-3"><label for="name" class="form-label">Name</label><input type="text" class="form-control" id="name" name="name" required></div>
+        <div class="mb-3"><label for="surname" class="form-label">Surname</label><input type="text" class="form-control" id="surname" name="surname" required></div>
+        <div class="mb-3"><label for="exam" class="form-label">Exam Score</label><input type="number" class="form-control" id="exam" name="exam" required></div>
+        <button type="submit" class="btn btn-success">Add Student</button>
+        <a th:href="@{/students}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+</body>
+</html>
