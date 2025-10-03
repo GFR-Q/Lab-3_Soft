@@ -31,10 +31,21 @@
           <td th:text="${student.surname}"></td>
           <td th:text="${student.exam}"></td>
           <td>
-                        <span class="badge"
-                              th:classappend="${student.mark == 'A' || student.mark == 'B'} ? 'bg-success' :
-                                             (${student.mark == 'C' || student.mark == 'D'} ? 'bg-warning' : 'bg-danger')"
-                              th:text="${student.mark}"></span>
+                        <span class="badge bg-success"
+                              th:if="${student.mark == 'A' or student.mark == 'B'}"
+                              th:text="${student.mark}">
+</span>
+
+            <span class="badge bg-warning"
+                  th:if="${student.mark == 'C' or student.mark == 'D'}"
+                  th:text="${student.mark}">
+</span>
+
+            <span class="badge bg-danger"
+                  th:if="${student.mark != 'A' and student.mark != 'B'
+              and student.mark != 'C' and student.mark != 'D'}"
+                  th:text="${student.mark}">
+</span>
           </td>
         </tr>
         </tbody>
