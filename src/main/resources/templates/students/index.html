@@ -25,11 +25,11 @@
         </tr>
         </thead>
         <tbody>
-        <tr th:each="student : ${students}" th:classappend="${student.mark == 'F'} ? 'table-danger' : ''">
-          <td th:text="${student.id}"></td>
-          <td th:text="${student.name}"></td>
-          <td th:text="${student.surname}"></td>
-          <td th:text="${student.exam}"></td>
+        <tr th:each="student : ${students}" >
+          <td th:classappend="${student.mark == 'F'} ? 'text-danger' : ''" th:text="${student.id}"></td>
+          <td th:classappend="${student.mark == 'F'} ? 'text-danger' : ''"  th:text="${student.name}"></td>
+          <td th:classappend="${student.mark == 'F'} ? 'text-danger' : ''"  th:text="${student.surname}"></td>
+          <td th:classappend="${student.mark == 'F'} ? 'text-danger' : ''"  th:text="${student.exam}"></td>
           <td>
                         <span class="badge bg-success"
                               th:if="${student.mark == 'A' or student.mark == 'B'}"

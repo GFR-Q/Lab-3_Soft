@@ -20,8 +20,8 @@ public class TaskController {
     private Long nextId = 1L;
 
     public TaskController() {
-        tasks.add(new Task(nextId++, "Завершить проектное предложение", "2025-10-15", false));
-        tasks.add(new Task(nextId++, "Проверить отправленный код", "2025-10-12", true));
+        tasks.add(new Task(nextId++, "Watching Real Madrid Matches", "2025-10-15", false));
+        tasks.add(new Task(nextId++, "Watching Barcelona Mathes", "2025-10-12", true));
     }
 
     @GetMapping("/tasks")
